@@ -30,7 +30,6 @@ public class Main {
         r3.addMenuItem(new MenuItem("M06", "Dosa", 80));
         r3.addMenuItem(new MenuItem("M07", "Idli", 50));
 
-        // User details
         System.out.println("================================");
         System.out.println("       TOMATO FOOD ORDERING");
         System.out.println("================================");
@@ -66,7 +65,6 @@ public class Main {
         Restaurent selectedRestaurant =
             restaurants.get(restaurantChoice - 1);
 
-        // Menu selection
         System.out.println("\nMenu - "
             + selectedRestaurant.getName());
 
