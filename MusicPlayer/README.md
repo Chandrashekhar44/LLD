@@ -71,7 +71,7 @@ Each adapter implements `IAudioOutputDevice` and delegates audio operations to i
 
 The UML diagram represents the system architecture, class attributes, methods, interfaces, and relationships, including composition, aggregation, association, dependency, and interface realization.
 
-![Music Player UML](MusicPlayerUML.png)
+![Music Player UML](Music_PlayerUML.png)
 
 ## Key OOP & Design Concepts
 
