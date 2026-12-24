@@ -25,7 +25,6 @@ public class Main {
 
         printHeader("PARKING LOT MANAGEMENT SYSTEM");
 
-        // 1. Create parking floors and spots
         ParkingFloor floor1 = new ParkingFloor(1, List.of(
                 new ParkingSpot("B1", SpotType.BIKE),
                 new ParkingSpot("C1", SpotType.COMPACT),
@@ -38,24 +37,20 @@ public class Main {
                 new ParkingSpot("L2", SpotType.LARGE)
         ));
 
-        // 2. Configure allocation and pricing strategies
         SpotAllocationStrategy allocationStrategy =
                 new NearestSpotStrategy();
 
         PricingStrategy pricingStrategy =
                 new HourlyPricingStrategy(30.0);
 
-        // 3. Initialize payment components
         PaymentFactory paymentFactory = new PaymentFactory();
 
         PaymentService paymentService =
                 new PaymentService(pricingStrategy, paymentFactory);
 
-        // 4. Initialize parking manager
         ParkingManager parkingManager =
                 new ParkingManager(allocationStrategy);
 
-        // 5. Create gates
         EntryGate entryGate1 = new EntryGate("ENTRY-1", 1);
         EntryGate entryGate2 = new EntryGate("ENTRY-2", 2);
 
@@ -65,7 +60,6 @@ public class Main {
         ExitGate exitGate2 =
                 new ExitGate("EXIT-2", paymentService, parkingManager);
 
-        // 6. Initialize parking lot
         ParkingLot parkingLot = new ParkingLot(
                 "LOT-01",
                 "Main Parking Lot",
@@ -82,7 +76,6 @@ public class Main {
         Vehicle bike = new Bike("TS09CD5678");
         Vehicle truck = new Truck("TS09EF9012");
 
-        // 8. Vehicle entry
         printHeader("VEHICLE ENTRY");
 
         ParkingTicket carTicket =
@@ -98,15 +91,12 @@ public class Main {
         displayTicket(bikeTicket);
         displayTicket(truckTicket);
 
-        // 9. Current parking status
         printHeader("PARKING STATUS AFTER ENTRY");
         displayAvailability(parkingLot);
 
-        // 10. Simulate parking duration
         System.out.println("\nVehicles are currently parked...");
         Thread.sleep(1500);
 
-        // 11. Process vehicle exits
         printHeader("VEHICLE EXIT AND PAYMENT");
 
         processVehicleExit(
@@ -130,11 +120,9 @@ public class Main {
                 PaymentType.CASH
         );
 
-        // 12. Final parking status
         printHeader("FINAL PARKING STATUS");
         displayAvailability(parkingLot);
 
-        // 13. Final ticket status
         printHeader("FINAL TICKET STATUS");
 
         displayTicket(carTicket);
